@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio – Salmi Chahid</title>
+<link rel="icon" href="./img.png">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ------------------------------
+   GLOBAL STYLES
+--------------------------------*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #0d0d0d;
+  color: #f5f5f5;
+  line-height: 1.7;
+  text-align: justify;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Container */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Section */
+.section {
+  padding: 80px 0;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.4rem;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.section-subtitle {
+  text-align: center;
+  font-size: 1rem;
+  color: #cfcfcf;
+  margin-bottom: 50px;
+}
+
+/* ------------------------------
+   HEADER
+--------------------------------*/
+header {
+  width: 100%;
+  padding: 20px 0;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(10px);
+  position: fixed;
+  top: 0;
+  z-index: 999;
+}
+
+header .nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #00d0ff;
+}
+
+header ul {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+
+header ul li a {
+  font-weight: 500;
+  transition: .3s;
+}
+
+header ul li a:hover {
+  color: #00d0ff;
+}
+
+/* ------------------------------
+   HERO SECTION
+--------------------------------*/
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+/* Left text */
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: #00d0ff;
+}
+
+.hero p {
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+  color: #dcdcdc;
+  text-align: justify;
+}
+
+.btn {
+  padding: 12px 25px;
+  border-radius: 6px;
+  display: inline-block;
+  margin-right: 10px;
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+.btn-primary {
+  background: #00d0ff;
+  color: #000;
+}
+
+.btn-outline {
+  border: 2px solid #00d0ff;
+  color: #00d0ff;
+}
+
+/* Right portrait placeholder */
+.photo-placeholder {
+  width: 330px;
+  height: 330px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1rem;
+  text-align: center;
+  color: #888;
+  margin: auto;
+}
+
+.photo-placeholder img{
+    max-width: 350px;
+    border-radius: 12px;
+}
+
+/* ------------------------------
+   ABOUT SECTION
+--------------------------------*/
+.about-text {
+  max-width: 700px;
+  margin: auto;
+  text-align: justify;
+  color: #dcdcdc;
+  font-size: 1.1rem;
+
+}
+
+/* ------------------------------
+   SERVICES / SKILLS
+--------------------------------*/
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.cards h3{
+    color: #00d0ff;
+    margin-bottom: 15px;
+}
+
+.card {
+  background: #1a1a1a;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #222;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #00d0ff;
+}
+
+/* ------------------------------
+   PORTFOLIO
+--------------------------------*/
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+.p-item {
+  background: #1a1a1a;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #222;
+  transition: .3s;
+}
+
+.p-item:hover {
+  border-color: #00d0ff;
+}
+
+.p-thumb {
+  height: 180px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.p-thumb img{
+    width: 100%;
+}
+
+.p-badge {
+  font-size: 0.8rem;
+  color: #00d0ff;
+  font-weight:600;
+}
+
+/* ------------------------------
+   CONTACT SECTION NEW DESIGN
+--------------------------------*/
+.contact-section {
+  background: #111;
+  padding: 90px 0;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 40px;
+  align-items: start;
+}
+
+.contact-info h3 {
+  margin-bottom: 15px;
+}
+
+.c-info-box {
+  background: #1a1a1a;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #222;
+  margin-bottom: 20px;
+}
+
+.c-info-box p {
+  margin: 8px 0;
+  color: #dcdcdc;
+}
+
+.c-social a {
+  display: inline-block;
+  margin-right: 10px;
+  margin-top: 10px;
+  padding: 8px 14px;
+  background: #1a1a1a;
+  border-radius: 6px;
+  border: 1px solid #222;
+  transition: .3s;
+}
+
+.c-social a:hover {
+  border-color: #00d0ff;
+  color: #00d0ff;
+}
+
+/* FORM */
+.contact-form {
+  background: #1a1a1a;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #222;
+}
+
+.contact-form h3 {
+  margin-bottom: 15px;
+  color: #00d0ff;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  background: #0d0d0d;
+  border: 1px solid #333;
+  color: #fff;
+}
+
+.contact-form textarea {
+  height: 130px;
+  resize: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #00d0ff;
+}
+
+.contact-form button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  background: #00d0ff;
+  border: none;
+  font-weight: 600;
+  color: #000;
+  transition: .3s;
+}
+
+.contact-form button:hover {
+  opacity: .85;
+}
+
+/* ------------------------------
+   REVEAL ANIMATIONS
+--------------------------------*/
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: .8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ------------------------------
+   RESPONSIVE DESIGN
+--------------------------------*/
+
+/* Small screens (phones) */
+@media (max-width: 768px) {
+
+    .hero {
+    padding-top: 100px; /* moves hero text down */
+    margin-bottom: 20px;
+  }
+
+  /* Also center the hero title properly */
+  .hero h1 {
+    margin-top: 10px;
+  }
+
+  /* Navigation */
+  header ul {
+    display: none;
+  }
+
+  .logo {
+    font-size: 1.1rem;
+  }
+
+  /* Hero grid becomes 1 column */
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .hero p {
+    text-align: justify;
+  }
+
+  .btn {
+    margin: 10px auto;
+    display: block;
+    width: fit-content;
+  }
+
+  .photo-placeholder {
+    width: 250px;
+    height: 250px;
+  }
+
+  .photo-placeholder img{
+    max-width: 260px;
+  }
+
+  /* Sections spacing smaller */
+  .section {
+    padding: 60px 0;
+  }
+
+  .section-title {
+    font-size: 1.9rem;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-text {
+    font-size: 1rem;
+    text-align: justify;
+    padding: 30px;
+  }
+}
+
+/* Extra small phones */
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: 1.6rem;
+  }
+
+  .photo-placeholder {
+    width: 200px;
+    height: 200px;
+  }
+
+  .photo-placeholder img{
+    max-width: 210px;
+  }
+
+  .section-title {
+    font-size: 1.6rem;
+  }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="container nav">
+    <div class="logo">Salmi <strong>Chahid</strong></div>
+    <ul>
+      <li><a href="#home">Accueil</a></li>
+      <li><a href="#about">À propos</a></li>
+      <li><a href="#skills">Compétences</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="container hero-grid">
+    <div>
+      <h1>Bonjour, je suis <span>Salmi Chahid</span></h1>
+      <p>
+        Diplômé en Gestion des Entreprises, spécialisé en Commerce & Marketing.
+        Passionné par la création de contenu, l’intelligence artificielle,
+        le gaming et le marketing digital.
+      </p>
+      <a href="#contact" class="btn btn-primary">Me Contacter</a>
+      <a href="#portfolio" class="btn btn-outline">Voir mes projets</a>
+    </div>
+
+    <div>
+      <div class="photo-placeholder">
+        <img src="img.png" alt="photo personel">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <h2 class="section-title">À propos</h2>
+  <p class="section-subtitle">Un profil polyvalent & créatif</p>
+
+  <p class="about-text">
+    Je suis un jeune entrepreneur et créateur de contenu passionné par l’intelligence artificielle,
+    le gaming, le marketing et les nouvelles technologies.
+    Actuellement gérant d’un gaming lounge, j’ai développé des compétences solides en gestion,
+    service client, organisation et communication.
+    Je m'intéresse également à la création de visuels et de contenus digitaux.
+  </p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section">
+  <h2 class="section-title">Compétences</h2>
+  <p class="section-subtitle">Techniques & créatives</p>
+
+  <div class="container cards">
+    <div class="card">
+      <h3>Génération de scripts vidéo</h3>
+      <p>Génération de scripts vidéo avec Claude.ai</p>
+    </div>
+
+    <div class="card">
+      <h3>Génération de sous-titres</h3>
+      <p>Génération de sous-titres avec Kapwing</p>
+    </div>
+
+    <div class="card">
+      <h3>Montage vidéo</h3>
+      <p>Simple montage vidéo avec CapCut</p>
+    </div>
+
+    <div class="card">
+      <h3>Marketing & Communication</h3>
+      <p>Stratégies simples, branding, contenu digital.</p>
+    </div>
+
+    <div class="card">
+      <h3>Bureautique & Outils</h3>
+      <p>Word, Excel, PowerPoint, Canva.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="section">
+  <h2 class="section-title">Portfolio</h2>
+  <p class="section-subtitle">Projets IA & Créations</p>
+
+  <div class="container portfolio-grid">
+
+    <div class="p-item reveal">
+      <div class="p-thumb"> 
+        <video src="./video.mp4" controls poster="" style="width: 99%; border-radius: 12px;"></video> 
+      </div>
+      <span class="p-badge">Voix Off Et Montage </span>
+      <h3>Montage vidéo avec CapCut</h3>
+      <p>Exemple de vidéo avec ma voix et montée avec CapCut</p>
+    </div>
+
+    <div class="p-item reveal">
+      <div class="p-thumb"> 
+        <img src="./islamique.png" alt="islamique image"> 
+      </div>
+      <span class="p-badge">Image Avec IA</span>
+      <h3>Génération d’images avec ChatGPT</h3>
+      <p>Série d’images créées pour rédiger des histoires islamiques.</p>
+    </div>
+
+    <div class="p-item reveal">
+      <div class="p-thumb"> 
+        <img src="./website.png" alt="website image">
+      </div>
+      <span class="p-badge">Création de Portfolio & Landing Page</span>
+      <h3>Simple Codage</h3>
+      <p>Développement de pages modernes et professionnelles pour mettre en valeur votre identité visuelle.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT (NOUVEAU DESIGN) -->
+<section id="contact" class="section contact-section">
+  <div class="container contact-grid">
+
+    <div class="contact-info">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-subtitle">Restons en contact</p>
+
+      <div class="c-info-box">
+        <h3>Informations</h3>
+        <p><strong>Email :</strong> salmichahid15@gmail.com</p>
+        <p><strong>Téléphone :</strong> +212 619-059566</p>
+        <p><strong>Localisation :</strong> Kénitra — Maroc</p>
+      </div>
+
+  </div>
+</section>
+
+<script>
+/* Reveal on scroll animation */
+const reveals = document.querySelectorAll('.reveal');
+
+function revealOnScroll() {
+  const windowHeight = window.innerHeight;
+
+  reveals.forEach(el => {
+    const top = el.getBoundingClientRect().top;
+
+    if (top < windowHeight - 80) {
+      el.classList.add('active');
+    }
+  });
+}
+
+window.addEventListener('scroll', revealOnScroll);
+window.addEventListener('load', revealOnScroll);
+</script>
+
+</body>
+</html>
